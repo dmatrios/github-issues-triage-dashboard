@@ -1,0 +1,146 @@
+<section class="mx-auto max-w-6xl">
+  <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+    <!-- LEFT: Main card -->
+    <div class="select-none rounded-2xl border bg-white p-6 shadow-sm">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-semibold text-slate-900">Select a GitHub repository</h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Enter <span class="font-medium text-slate-700">owner</span> and
+            <span class="font-medium text-slate-700">repo</span> to load issues.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="tryRandomExample()"
+          class="rounded-xl border px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:shadow-md active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+        >
+          Try random example
+        </button>
+      </div>
+
+      <form class="mt-6 grid gap-4" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="grid gap-2">
+          <label class="text-sm font-medium text-slate-800" for="owner">Owner</label>
+          <input
+            id="owner"
+            type="text"
+            formControlName="owner"
+            placeholder="e.g. facebook"
+            class="h-11 w-full select-text rounded-xl border bg-white px-3 text-slate-900 shadow-sm outline-none transition focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
+          />
+          <p class="text-xs text-slate-500">The organization or user name.</p>
+
+          <p *ngIf="owner.touched && owner.invalid" class="text-sm text-rose-600">
+            Owner is required.
+          </p>
+        </div>
+
+        <div class="grid gap-2">
+          <label class="text-sm font-medium text-slate-800" for="repo">Repository</label>
+          <input
+            id="repo"
+            type="text"
+            formControlName="repo"
+            placeholder="e.g. react"
+            class="h-11 w-full select-text rounded-xl border bg-white px-3 text-slate-900 shadow-sm outline-none transition focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
+          />
+          <p class="text-xs text-slate-500">The repository name.</p>
+
+          <p *ngIf="repo.touched && repo.invalid" class="text-sm text-rose-600">
+            Repository is required.
+          </p>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between gap-3">
+          <p class="text-sm text-slate-600">
+            Tip: You’ll be able to filter by <span class="font-medium text-slate-700">state</span>,
+            <span class="font-medium text-slate-700">labels</span> and
+            <span class="font-medium text-slate-700">sort</span>.
+          </p>
+
+          <button
+            type="submit"
+            class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 hover:shadow-md active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60"
+            [disabled]="form.invalid"
+          >
+            Continue
+          </button>
+        </div>
+      </form>
+
+      <!-- Info strip (soft, not black) -->
+      <div class="mt-6 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
+        <p class="text-sm font-semibold text-indigo-800">Heads up</p>
+        <p class="mt-1 text-sm text-indigo-800/80">
+          Public GitHub API has rate limits. Add a token locally if needed (we’ll document it).
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT: Context / Guide (glass panel) -->
+    <aside class="app-glass-panel select-none rounded-2xl p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-sm font-semibold text-slate-900">Quick guide</p>
+        <span class="rounded-full bg-white/60 px-3 py-1 text-xs font-semibold text-slate-700">
+          MVP
+        </span>
+      </div>
+
+      <div class="mt-4 space-y-4 text-sm text-slate-700">
+        <div class="rounded-xl bg-white/55 p-4">
+          <p class="text-xs font-semibold text-slate-900">What this dashboard does</p>
+          <p class="mt-1 text-sm text-slate-700">
+            Loads issues from a repository and helps you triage quickly with filters,
+            pagination and detail view — without losing state.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white/55 p-4">
+          <p class="text-xs font-semibold text-slate-900">How state is preserved</p>
+          <p class="mt-1 text-sm text-slate-700">
+            Filters and pagination live in the URL (query params), so you can share links
+            and go back from details without resets.
+          </p>
+          <p class="mt-2 rounded-lg bg-white/70 px-3 py-2 text-xs text-slate-700">
+            /issues?owner=facebook&repo=react&state=open&sort=updated&page=1
+          </p>
+        </div>
+
+        <!-- Presets list -->
+        <div class="rounded-xl bg-white/55 p-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-xs font-semibold text-slate-900">Try these repositories</p>
+            <span class="text-xs text-slate-500">click to fill</span>
+          </div>
+
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button
+              *ngFor="let p of presets"
+              type="button"
+              (click)="applyPreset(p)"
+              class="rounded-xl border bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-white hover:shadow-md active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-100 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              [title]="p.note ?? ''"
+            >
+              {{ p.label }}
+            </button>
+          </div>
+
+          <p class="mt-3 text-xs text-slate-600">
+            Use “Try random example” for a quick demo without thinking.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white/55 p-4">
+          <p class="text-xs font-semibold text-slate-900">Next you’ll get</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+            <li>State / sort / label filters</li>
+            <li>Search by title (debounced)</li>
+            <li>Issue detail + comments</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

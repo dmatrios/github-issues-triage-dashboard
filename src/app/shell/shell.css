@@ -1,0 +1,111 @@
+/* iOS-like glass header */
+.app-glass-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  /* glass */
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  /* hairline border + subtle shadow */
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Small glass icon container */
+.app-glass-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+
+  display: grid;
+  place-items: center;
+
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.08);
+}
+
+.app-glass-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+
+  background: rgba(79, 70, 229, 0.9);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+/* Pill link/button look */
+.app-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+
+  color: rgba(15, 23, 42, 0.78);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  box-shadow: 0 10px 16px rgba(15, 23, 42, 0.06);
+}
+
+.app-glass-pill:hover {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 14px 22px rgba(15, 23, 42, 0.10);
+  transform: translateY(-1px);
+}
+
+.app-glass-pill:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.app-glass-pill:focus-visible {
+  outline: 0;
+  box-shadow:
+    0 0 0 4px rgba(79, 70, 229, 0.18),
+    0 14px 22px rgba(15, 23, 42, 0.10);
+}
+
+.app-glass-sep {
+  width: 1px;
+  height: 24px;
+  background: rgba(15, 23, 42, 0.10);
+  border-radius: 999px;
+}
+
+
+/* iOS-like glass footer */
+.app-glass-footer {
+  margin-top: 24px;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Smaller icon variant for footer */
+.app-glass-icon--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+}
+
+/* Smaller pill variant */
+.app-glass-pill--sm {
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  box-shadow: 0 8px 14px rgba(15, 23, 42, 0.06);
+}
